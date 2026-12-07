@@ -28,4 +28,28 @@ One JSON object per message. All 5 keys always present.
 10. Blank cell in the CSV = null.
 
 ## Decisions I made myself
-(fill in after Step 4: ambiguous messages and how I resolved them)
+1. m062 — Item correction
+Message: "KALA NAHI, RED POLY COTTAN CHAHIYE 200 METERS KAL TAK"
+My initial label: cotton
+Final label: poly cotton
+Reason: I initially missed the word "POLY". The customer clearly requested poly cotton, so I corrected my label.
+
+2. m071 — Colour correction
+Message: "crep slate 600meter chahiye, rate 340 tak ho to bloo"
+My initial label: blue
+Final label: grey
+Reason: The word "slate" maps to grey in the schema. I initially interpreted "bloo" as blue, but decided that the clearly stated colour "slate" should be used.
+
+3. m181 — Ambiguous colour
+Message: "bhai kle gorgete ke 400 metre book kar do"
+My label: null
+Generator label: black
+Final decision: null
+Reason: "kle" might be a typing mistake for "kale", meaning black, but the colour is not clearly stated. Following the no-guessing rule, I kept the colour as null.
+
+Summary
+m062: Corrected my item label from cotton to poly cotton.
+m071: Corrected my colour label from blue to grey.
+m181: Kept colour as null because the message was ambiguous.
+
+These decisions helped me apply the schema rules more consistently.
