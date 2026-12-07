@@ -14,9 +14,9 @@ One JSON object per message. All 5 keys always present.
 
 1. Missing field = null. Never guess or infer. If the message does not say it, it is null.
 2. Item: normalise typos and Hindi names to the English name
-   (coton -> cotton, jorjet -> georgette, makhmal -> velvet).
+   (coton -> cotton, jorjet -> georgette, makhmal -> velvet, kapas -> cotton).
 3. Colour: normalise to English (neela -> blue, laal -> red, hara -> green,
-   peela -> yellow, safed -> white, kala -> black, gulabi -> pink, narangi -> orange).
+   peela -> yellow, safed -> white, kala -> black, gulabi -> pink, narangi -> orange, wine -> maroon, slate -> grey, kapas -> cotton).
 4. Quantity: digits or Hindi number words become an integer
    (dedh sau = 150, dhai sau = 250, saade teen sau = 350, hazaar = 1000).
 5. Unit: m / mtr / mtrs / metre = meter; kg / kgs / kilo = kg; than / thaan = than.

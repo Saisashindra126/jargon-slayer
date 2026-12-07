@@ -1,0 +1,51 @@
+﻿id,text,intent,item,quantity,unit,color
+m001,bhai slate crepe ke 10 kg book kar do,place_order,crepe,10,kg,grey
+m002,"6 tan makhmal maroon de do, 180 rupay ke hisaab se",place_order,velvet,6,than,maroon
+m003,350metr linen orange mere godown bhej dena,place_order,linen,350,meter,orange
+m005,"CHIFFON ORANGE KA 4THAN RATTE BATAO, 40 GSM WALA CHAHIYE",price_check,chiffon,4,than,orange
+m012,LINEN KA RATE? PLZ,price_check,linen,,,
+m013,"150mtr rayon maroon confirm kar do, pichli baar 255 me diay tha",place_order,rayon,150,meter,maroon
+m015,blue crepe ke hazaar meters bhejjne ki setting kar do aaj hi,place_order,crepe,1000,meter,blue
+m017,boss poly cotton nila ke do sau meters ka kya bhaav hai?,price_check,poly cotton,200,meter,blue
+m020,slate shifon ka sample bhej do bhaiya urgent,sample_request,chiffon,,,grey
+m024,"bhai crep pink 15 kgs chahiye, rate 150 tak ho to bolo",price_check,crepe,15,kg,pink
+m025,sir kotton narangee ka 15kg ka bhav kya doge,price_check,cotton,15,kg,orange
+m026,"50 mtr chahiye, rate kya hai",price_check,,50,meter,
+m028,sir gray denem ke pachaas m bhejne ki setting kar do,place_order,denim,50,meter,grey
+m037,boss white georgette hai?,stock_check,georgette,,,white
+m040,bhai kapas ka sample bhejo,sample_check,cotton,,,
+m043,coton ka sample bhejo,sample_check,cotton,,,
+m044,bhai raayon peela ka 12 thaan ka bhav kya doge?,price_check,rayon,12,than,yellow
+m048,350 meters chahiye rate kya hai,price_check,,350,meter,
+m055,linnen ka rate?,price_check,linen,,,
+m056,"laal shade cancel, saaid velvet ke 450 meters final kar do",place_order,velvet,450,meter,white
+m058,SIR KAL KI GAADDI MEIN DEDH SAU MTRS VELIVT LAAL RAKHWA DENA JALDI,place_order,velvet,150,meter,red
+m060,"CHIFFNO GULAII KA 800MTR LENA HAI, AAJ KA RATE BATAO",price_check,chiffon,800,meter,pink
+m062,"KALA NAHI, RED POLY COTTAN CHAHIYE 200 METERS KAL TAK",place_order,cotton,200,meter,red
+m065,120 gsm rayon maroon hai kya 150meters chahiye,stock_check,rayon,150,meter,maroon
+m071,"crep slate 600meter chahiye, rate 340 tak ho to bloo",price_check,crepe,600,meter,blue
+m087,120 gsm jorjet kaala hai kya? 350 meters chahiye plz,stock_check,georgette,350,meter,black
+m094,"baarah thaan poly coton lena hai, kitne ka padega?",price_check,poly cotton,12,than,
+m095,"boss pehle lal bola tha, par ab black dnim bhej do 3 thaan plz",place_order,denim,3,than,black
+m098,"boss chifon safaid ka 100 kilo rate batao, 80 GSM wala chahiye",price_check,chiffon,100,kg,white
+m112,"80 metre linen narangee cnofirm kar do, pichli baar 290 me diiya tha",place_order,linen,80,meter,orange
+m114,200 metre crape narangee ka rate batao... nahi gulabii ka 🙏,price_check,crepe,200,meter,pink
+m117,slate koton hai,stock_check,cotton,,,grey
+m120,JI PINK LINNEN KA SAMMPLE BHEJ DO BAIYA,sample_request,linen,,,pink
+m135,"bhaiya neela shadde cancel, slate jorjette ke 10 thaaan fnal kar do aaj hi",place_order,georgette,10,than,grey
+m137,narangee rayon ka maal pada hai kya? 200meter chaiye,stock_check,rayon,200,meter,orange
+m138,50metr koton narangee mere godown bhej dena,place_order,cotton,50,meter,orange
+m139,rayan pink ka 1000 mttrs lna hai aaj ka rate batao,price_check,rayon,1000,meter,pink
+m141,boss gulabii nahi red poly coton chahiye 8thaan plz,place_order,poly cotton,8,than,red
+m154,"PEHLE BLACK BOLA THA, PAR AB HARA DENEM BHEJ DO 500METRE",place_order,denim,500,meter,green
+m157,"grey wala nahi chahiye, hara velvit 80 mtr available hai? plz",stock_check,velvet,80,meter,green
+m158,bhaiya dedh sau metres denim milega kya neela colour me,stock_check,denim,150,meter,blue
+m163,"15 thaan makhmal safed de do, 240 rupay ke hisaab se",place_order,velvet,15,than,white
+m173,30kg poly coton hara ka rate batao... nahi nila ka kal tak,price_check,poly cotton,30,kg,blue
+m176,paanch than kapas milega kya gray colour me,stock_check,cotton,5,than,grey
+m179,orange poly ctoon ka maal pada hai kya? 12thaan chahiye,stock_check,poly cotton,12,than,orange
+m181,bhai kle gorgete ke 400 metre book kar do,place_order,georgette,400,meter,
+m186,"do sau m poly cottan lena hai, kitne ka padega? urgent",price_check,poly cotton,200,meter,
+m190,kal ki gaadi mein chhe sau metres jrjet yellow rakhwa dena kal tak,place_order,georgette,600,meter,yellow
+m195,"sir narangee waala nahi chahiye, kaala crep 2thaan available hai? plz",stock_check,crepe,2,than,black
+m200,BHAIYA DENIM YELLOW KE HAZAAR MTR KA KYA BHAAV HAI? PLZ,price_check,denim,1000,meter,yellow
