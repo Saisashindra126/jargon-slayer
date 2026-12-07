@@ -39,6 +39,8 @@ def exact(pred, gold):
 def score_file(path):
     rows = [json.loads(l) for l in open(path, encoding="utf-8") if l.strip()]
     n = len(rows)
+    if n == 0:
+        sys.exit(f"{path} is empty: the inference run probably crashed. Re-run infer.py first.")
     k = sum(exact(r["pred"], r["gold"]) for r in rows)
     lo, hi = wilson(k, n)
     slice_tot, slice_ok = defaultdict(int), defaultdict(int)

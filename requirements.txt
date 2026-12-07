@@ -1,4 +1,4 @@
-torch
-transformers>=4.44
-peft>=0.12
-accelerate>=0.33
+torch==2.14.1
+transformers==5.24.1
+peft
+accelerate

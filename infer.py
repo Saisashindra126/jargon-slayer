@@ -75,7 +75,7 @@ def main():
     print(f"torch {torch.__version__} | transformers {transformers.__version__} | {device}{gpu}")
 
     tok = AutoTokenizer.from_pretrained(BASE_ID)
-    model = AutoModelForCausalLM.from_pretrained(BASE_ID, torch_dtype=dtype).to(device)
+    model = AutoModelForCausalLM.from_pretrained(BASE_ID, dtype=dtype).to(device)
     if args.adapter:
         import peft
         from peft import PeftModel
@@ -93,13 +93,13 @@ def main():
         for i, r in enumerate(records, 1):
             msgs = build_messages(r["text"])
             msgs = msgs[:1] + shots + msgs[1:]
-            ids = tok.apply_chat_template(msgs, add_generation_prompt=True,
-                                          return_tensors="pt").to(device)
+            enc = tok.apply_chat_template(msgs, add_generation_prompt=True,
+                                          return_tensors="pt", return_dict=True).to(device)
+            prompt_len = enc["input_ids"].shape[1]
             with torch.no_grad():
-                gen = model.generate(ids, attention_mask=torch.ones_like(ids),
-                                     max_new_tokens=args.max_new_tokens, do_sample=False,
-                                     pad_token_id=tok.eos_token_id)
-            raw = tok.decode(gen[0, ids.shape[1]:], skip_special_tokens=True).strip()
+                gen = model.generate(**enc, max_new_tokens=args.max_new_tokens,
+                                     do_sample=False, pad_token_id=tok.eos_token_id)
+            raw = tok.decode(gen[0, prompt_len:], skip_special_tokens=True).strip()
             pred = parse_json(raw)
             f.write(json.dumps(dict(id=r["id"], text=r["text"], slice=r["slice"],
                                     family=r["family"], gold=r["label"], raw=raw, pred=pred,
