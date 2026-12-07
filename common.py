@@ -17,10 +17,10 @@ Keys (all five always present, in this order): intent, item, quantity, unit, col
 
 - intent: one of "price_check", "place_order", "stock_check", "sample_request".
   If several apply, pick the first that matches in this order: price_check, stock_check, sample_request, place_order.
-- item: lowercase English fabric name, e.g. "poly cotton", "georgette", "velvet" (makhmal = velvet).
+- item: lowercase English fabric name, e.g. "poly cotton", "georgette", "velvet" (makhmal = velvet, kapas = cotton).
 - quantity: integer, in the unit the customer used. Convert Hindi number words: pachaas=50, sau=100, dedh sau=150, dhai sau=250, saade teen sau=350, hazaar=1000. Never convert between units.
 - unit: "meter", "kg" or "than".
-- color: lowercase English colour name (neela=blue, laal=red, hara=green, peela=yellow, safed=white, kala=black, gulabi=pink).
+- color: lowercase English colour name (neela=blue, laal=red, hara=green, peela=yellow, safed=white, kala=black, gulabi=pink, narangi=orange, wine=maroon, slate=grey).
 - If a field is not stated, use null. Never guess.
 - Rates, prices, GSM numbers and deadlines are NOT quantities. Ignore them.
 - If the customer corrects themselves ("red nahi, blue"), use the final choice."""
