@@ -29,28 +29,28 @@ Family = namedtuple("Family", "name slice split intent template")
 
 FAMILIES = [
     # ---- plain ----
-    Family("plain_price", "plain", "train", "price_check", "{I} {C} {Q} chahiye kal tak, rate kya hai?"),
-    Family("plain_order", "plain", "train", "place_order", "{I} {C} {Q} bhej do"),
-    Family("plain_stock", "plain", "train", "stock_check", "{C} {I} stock hai kya? {Q} lagega"),
-    Family("plain_order_t", "plain", "test", "place_order", "bhaiya {Q} {C} {I} ka order karna hai"),
-    Family("plain_price_t", "plain", "test", "price_check", "{I} ka bhav batao, {Q} chahiye"),
+    Family("plain_price", "plain", "train", "price_check", "{I} {C} ka {Q} lena hai, aaj ka rate batao"),
+    Family("plain_order", "plain", "train", "place_order", "{Q} {I} {C} mere godown bhej dena"),
+    Family("plain_stock", "plain", "train", "stock_check", "{C} {I} ka maal pada hai kya? {Q} chahiye"),
+    Family("plain_order_t", "plain", "test", "place_order", "bhai {C} {I} ke {Q} book kar do"),
+    Family("plain_price_t", "plain", "test", "price_check", "{I} {C} ka {Q} ka bhav kya doge?"),
     # ---- numword ----
-    Family("nw_order", "numword", "train", "place_order", "{Q} {I} {C} bhijwa do aaj"),
-    Family("nw_price", "numword", "train", "price_check", "{I} {C} {Q} ka rate kya chal raha hai"),
+    Family("nw_order", "numword", "train", "place_order", "kal ki gaadi mein {Q} {I} {C} rakhwa dena"),
+    Family("nw_price", "numword", "train", "price_check", "{I} {C} ke {Q} ka kya bhaav hai?"),
     Family("nw_stock", "numword", "train", "stock_check", "{Q} {I} milega kya {C} colour me"),
-    Family("nw_order_t", "numword", "test", "place_order", "sir {C} {I} {Q} dispatch kar dijiye"),
+    Family("nw_order_t", "numword", "test", "place_order", "{C} {I} ke {Q} bhejne ki setting kar do"),
     Family("nw_price_t", "numword", "test", "price_check", "{Q} {I} lena hai, kitne ka padega?"),
     # ---- distractor ----
     Family("dist_price", "distractor", "train", "price_check", "{I} {C} {Q} chahiye, rate {D} tak ho to bolo"),
     Family("dist_order", "distractor", "train", "place_order", "{Q} {I} {C} de do, {D} rupay ke hisaab se"),
     Family("dist_stock", "distractor", "train", "stock_check", "{G} gsm {I} {C} hai kya? {Q} chahiye"),
-    Family("dist_price_t", "distractor", "test", "price_check", "{G} gsm {I} {C} {Q} ka rate batao"),
+    Family("dist_price_t", "distractor", "test", "price_check", "{I} {C} ka {Q} rate batao, {G} GSM wala chahiye"),
     Family("dist_order_t", "distractor", "test", "place_order", "{Q} {I} {C} confirm kar do, pichli baar {D} me diya tha"),
     # ---- correction ----
     Family("corr_order1", "correction", "train", "place_order", "{W} nahi, {C} {I} chahiye {Q}"),
     Family("corr_order2", "correction", "train", "place_order", "pehle {W} bola tha, par ab {C} {I} bhej do {Q}"),
     Family("corr_price", "correction", "train", "price_check", "{Q} {I} {W} ka rate batao... nahi {C} ka"),
-    Family("corr_order_t", "correction", "test", "place_order", "{I} {Q} bhejna, {W} nahi {C} wala"),
+    Family("corr_order_t", "correction", "test", "place_order", "{W} shade cancel, {C} {I} ke {Q} final kar do"),
     Family("corr_stock_t", "correction", "test", "stock_check", "{W} wala nahi chahiye, {C} {I} {Q} available hai?"),
     # ---- missing fields ----
     Family("miss_price", "missing", "train", "price_check", "{I} ka rate?"),
@@ -66,30 +66,30 @@ N_HAND_PER_TRAIN_FAMILY = 2  # 15 x 2 = 30 of the train messages are hand-labell
 
 ITEMS = {
     "poly cotton": ["poly cotton", "polycotton", "poly coton", "poly cottan"],
-    "cotton": ["cotton", "coton", "cottan"],
+    "cotton": ["cotton", "coton", "cottan", "kotton", "koton","kapas"],
     "rayon": ["rayon", "rayan", "raayon"],
-    "georgette": ["georgette", "jorjet", "georgete"],
+    "georgette": ["georgette", "jorjet", "georgete", "jorjette"],
     "crepe": ["crepe", "crep", "crape"],
     "chiffon": ["chiffon", "shifon", "chifon"],
     "satin": ["satin", "saatin", "sateen"],
-    "denim": ["denim", "denem"],
+    "denim": ["denim", "denem","denin"],
     "linen": ["linen", "linnen", "leenen"],
-    "velvet": ["velvet", "velvit", "makhmal"],
+    "velvet": ["velvet", "velvit", "makhmal", "makhamal"],
 }
 COLORS = {
     "blue": ["blue", "neela", "nila"],
     "red": ["red", "laal", "lal"],
-    "green": ["green", "hara"],
+    "green": ["green", "hara", "harra"],
     "yellow": ["yellow", "peela", "pila"],
-    "white": ["white", "safed", "safaid"],
-    "black": ["black", "kala", "kaala"],
-    "pink": ["pink", "gulabi"],
-    "orange": ["orange", "narangi"],
-    "maroon": ["maroon"],
-    "grey": ["grey", "gray"],
+    "white": ["white", "safed", "safaid", "safaid"],
+    "black": ["black", "kala", "kaala", "kale"],
+    "pink": ["pink", "gulabi", "gulabii"],
+    "orange": ["orange", "narangi", "narangee"],
+    "maroon": ["maroon", "marun", "maran", "wine"],
+    "grey": ["grey", "gray", "slate"],
 }
 UNIT_SURFACE = {
-    "meter": ["m", "mtr", "meter", "metre", "mtrs"],
+    "meter": ["m", "mtr", "meter", "metre", "mtrs", "metres", "meters","metr"],
     "kg": ["kg", "kgs", "kilo"],
     "than": ["than", "thaan"],
 }
