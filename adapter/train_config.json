@@ -1,0 +1,22 @@
+{
+  "train": "data/train.jsonl",
+  "out": "adapter",
+  "run_name": "main",
+  "lr": 0.0002,
+  "epochs": 3,
+  "batch": 4,
+  "grad_accum": 2,
+  "rank": 16,
+  "alpha": 32,
+  "dropout": 0.05,
+  "warmup": 0.1,
+  "seed": 42,
+  "base": "Qwen/Qwen2.5-1.5B-Instruct",
+  "n_train": 180,
+  "updates": 69,
+  "minutes": 2.1,
+  "torch": "2.14.1+cu130",
+  "transformers": "5.24.1",
+  "peft": "0.22.0",
+  "gpu": "Tesla T4"
+}
