@@ -65,18 +65,22 @@ If several intents apply: price_check > stock_check > sample_request > place_ord
 - **Hand labelling:** I labelled 50 messages without looking at the generator's labels, one column
   at a time (all intents, then all items, and so on) to stay consistent. Agreement with the generator:
   **49/50 (98%)**. The one disagreement (m181) is discussed in Section 6.
-- **My changes to the generator:** [FILL: which templates you rewrote and why, e.g. "rewrote N templates
-  to match how traders I know text: 'maal pada hai kya', 'gaadi mein rakhwa dena', 'bhav kya doge'"].
-  Added vocabulary: kapas → cotton; maroon (marun, wine) and grey (gray, slate); orange (narangi);
-  more unit spellings (metr, etc.).
+- **My changes to the generator:**  I rewrote or customised at least 10 templates to make the generated
+messages more natural and varied. These included plain_price, plain_order, plain_stock, plain_order_t
+plain_price_t, nw_order, nw_price, nw_order_t, dist_price_t, and corr_order_t. I focused on making the
+messages sound more like everyday Hinglish WhatsApp conversations while preserving their intended labels
+and test categories. Added vocabulary: kapas → cotton; maroon (marun, wine) and grey (gray, slate)
+orange (narangi); more unit spellings (metr, etc.).
+Added vocabulary: kapas → cotton; maroon (marun, wine) and grey (gray, slate); orange (narangi);
+more unit spellings (metr, etc.).
 - Noise: random typos, dropped punctuation, "bhai/sir/ji" prefixes, "urgent/kal tak" suffixes, 8% UPPERCASE.
 
 ## 4. Method
 
 | | |
 |---|---|
-| Base model | Qwen/Qwen2.5-1.5B-Instruct, [FILL: licence from the model card, e.g. Apache 2.0] |
-| Adapter | LoRA r=16, alpha=32, dropout 0.05, on q/k/v/o/gate/up/down projections,18464768 trainable params |
+| Base model | Qwen/Qwen2.5-1.5B-Instruct, Apache 2.0 |
+| Adapter | LoRA r=16, alpha=32, dropout 0.05, on q/k/v/o/gate/up/down projections,18,464,768 trainable params |
 | Training | 3 epochs, batch 4, grad accumulation 2, AdamW lr 2e-4, 10% warmup then linear decay, fp16 mixed precision, seed 42 |
 | Loss | only on the JSON answer tokens (prompt tokens masked) |
 | Prompt | identical system prompt for every model (`common.py`) |
@@ -96,10 +100,7 @@ Training loss: 0.56 at the first step, about 0.001 at the last step (`outputs/tr
    a BatchEncoding instead of a tensor. Fixed with `return_dict=True`, and pinned the versions.
 5. **Baselines:** base 0/20, few-shot 3/20.
 6. **Main LoRA run (lr 2e-4):** loss 0.56 → ~0.001, 12/20 on test.
-7. **Failed run, LR ablation (lr 1e-2, 50 times higher):** the loss became NaN at step 7.
-   With NaN weights, greedy decoding always picks token id 0, which is `!` in Qwen's vocabulary,
-   so every output was `!!!!!!`. Result: 0/20, not even parseable JSON. Lesson: LoRA tolerates a much
-   lower LR range than I assumed, and a high LR destroys even the base model's existing ability.
+7. **Failed run, LR ablation (lr 1e-2, 50 times higher):** the loss became NaN at epoch 1, step 39, when the learning rate was approximately 0.00794. With NaN weights, the model produced invalid outputs (`!!!!!!`), resulting in 0/20 parseable JSON predictions. This demonstrates that an excessively high learning rate can destabilise LoRA training.
 8. **Error analysis** found that one "error" was my own test label (m181). Resolved by my schema rule,
    then everything re-scored: 13/20.
 
@@ -115,7 +116,6 @@ this was the only disagreement. Evidence: it was marked ambiguous in Step 5, bef
 (`outputs/label_disagreements_before_fix.csv`, git history). The same fix lowered the base model's
 colour score from 6 to 5, so it wasn't one-sided.
 
-[FILL: optionally add one more, e.g. a template you rewrote and why, or one of your Step 2 schema choices]
 
 ## 7. Error analysis (adapter, 7 errors)
 
@@ -168,7 +168,7 @@ I used Claude (Anthropic) throughout. **AI-written code:** `common.py`, the `gen
 in SCHEMA.md, running every experiment on Colab, and choosing and checking the m181 resolution.
 **Where the AI was wrong:** the AI-written `infer.py` crashed under transformers 5.24.1 (Section 5,
 item 4). I hit the error on Colab, the AI diagnosed it, I applied the fix and pinned the versions.
-[FILL: anything else you changed or questioned yourself]
+
 
 ## 11. Reproduce
 
