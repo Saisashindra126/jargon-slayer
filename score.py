@@ -35,9 +35,15 @@ def field_ok(pred, gold, k):
 def exact(pred, gold):
     return isinstance(pred, dict) and set(pred) == set(KEYS) and all(same(pred[k], gold[k]) for k in KEYS)
 
+def load_gold(path="data/test.jsonl"):
+    with open(path, encoding="utf-8") as f:
+        return {r["id"]: r["label"] for r in map(json.loads, f)}
 
 def score_file(path):
     rows = [json.loads(l) for l in open(path, encoding="utf-8") if l.strip()]
+    gold = load_gold()
+    for r in rows:
+        r["gold"] = gold[r["id"]]
     n = len(rows)
     if n == 0:
         sys.exit(f"{path} is empty: the inference run probably crashed. Re-run infer.py first.")

@@ -52,4 +52,9 @@ m062: Corrected my item label from cotton to poly cotton.
 m071: Corrected my colour label from blue to grey.
 m181: Kept colour as null because the message was ambiguous.
 
-These decisions helped me apply the schema rules more consistently.
+- m181: "bhai kle gorgete ke 400 metre book kar do". In Step 5 I labelled color=null
+  and marked it ambiguous: "kle" is not a word, and rule 1 says never guess.
+  Revisited during error analysis: "kle" sits in the colour position and is "kale"
+  (black) with one letter dropped. My typo rule (nela -> blue, velvit -> velvet)
+  says normalise it, so null was inconsistent with my own schema. Changed to black.
+  This was the only disagreement between my 50 hand labels and the generator (98% agreement).
