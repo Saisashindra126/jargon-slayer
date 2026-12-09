@@ -8,6 +8,8 @@ from **0/20 (base)** and **3/20 (base + 5 few-shot examples)** to **13/20 (LoRA 
 The adapter never got a message wrong that a baseline got right. Its main remaining failure:
 it invents a colour when the customer didn't give one (6 of its 7 errors).
 
+**Video walkthrough (3 min):** https://drive.google.com/file/d/1cNd-I03k7CsfdHDWLGWgnq3xqTFnYKoc/view?usp=sharing
+
 ## 1. Results
 
 | Model | Exact match | 95% Wilson CI | Strict JSON |
@@ -80,7 +82,7 @@ more unit spellings (metr, etc.).
 | | |
 |---|---|
 | Base model | Qwen/Qwen2.5-1.5B-Instruct, Apache 2.0 |
-| Adapter | LoRA r=16, alpha=32, dropout 0.05, on q/k/v/o/gate/up/down projections,18,464,768 trainable params |
+| Adapter | LoRA r=16, alpha=32, dropout 0.05, on q/k/v/o/gate/up/down projections, 18,464,768 trainable params |
 | Training | 3 epochs, batch 4, grad accumulation 2, AdamW lr 2e-4, 10% warmup then linear decay, fp16 mixed precision, seed 42 |
 | Loss | only on the JSON answer tokens (prompt tokens masked) |
 | Prompt | identical system prompt for every model (`common.py`) |
@@ -144,6 +146,19 @@ gets dispatched, when a null would have triggered a cheap clarifying question.
   sample request the model saw had a colour. It got everything else right, including kapas → cotton
   and the null quantity, so this is a data-coverage failure, not a comprehension failure.
 
+### Live probes (not part of the score)
+Typed by me after training, to test the error analysis:
+
+| Message | quantity | color | Note |
+|---|---|---|---|
+| bhai dho sau meter cotton order kar | 150 ✗ | blue ✗ | unseen spelling "dho"; colour invented |
+| bhai do sau meter cotton order kar | 200 | blue ✗| spelling seen in training |
+| bhai 200 meter cotton order kar | 200 | blue ✗ | digits |
+
+The colour was invented every time no colour was given, which matches the Section 7 root cause.
+Number words only work for the exact spellings seen in training, so the next experiment should add
+spelling variants (do/dho, sau/so) and more numbers, not just more examples.
+
 ## 8. Limitations
 
 - 20 test messages: each one is worth 5 points, and the 95% CI for the adapter is 43 to 82%.
@@ -163,8 +178,9 @@ slice moves from 0/4. Prediction: colour hallucination drops, and exact match ri
 ## 10. AI assistance
 
 I used Claude (Anthropic) throughout. **AI-written code:** `common.py`, the `generate_data.py` scaffold,
-`check_labels.py`, `build_splits.py`, `infer.py`, `score.py`, `train.py`, and the first draft of this README.
-**My work:** rewriting the templates and vocabulary, all 50 hand labels, the labelling rules and decisions
+`check_labels.py`, `build_splits.py`, `infer.py`, `score.py`, `train.py`, `predict.py` and the first draft of this README.
+**My work:** rewriting 10 templates and the vocabulary, all 50 hand labels, editing SCHEMA.md and writing its decisions section, running every experiment on Colab, and resolving m181.
+Suggested by Claude, carried out by me: the SCHEMA.md template, labelling one column at a time, adding my custom vocabulary to the prompt before the baseline, the few-shot baseline, the high-LR ablation, and the paired McNemar comparison.
 in SCHEMA.md, running every experiment on Colab, and choosing and checking the m181 resolution.
 **Where the AI was wrong:** the AI-written `infer.py` crashed under transformers 5.24.1 (Section 5,
 item 4). I hit the error on Colab, the AI diagnosed it, I applied the fix and pinned the versions.
@@ -173,6 +189,7 @@ item 4). I hit the error on Colab, the AI diagnosed it, I applied the fix and pi
 ## 11. Reproduce
 
 ```bash
+pip install -r requirements.txt
 python generate_data.py --seed 7          # do not re-run after labelling
 python check_labels.py
 python build_splits.py
@@ -186,6 +203,9 @@ python infer.py --adapter adapter_high_lr --out outputs/high_lr_predictions.json
 # anywhere:
 python score.py outputs/base_predictions.jsonl outputs/fewshot_predictions.jsonl outputs/adapted_predictions.jsonl outputs/high_lr_predictions.jsonl
 ```
+## Try it
+python predict.py            # type your own message, get the JSON
+python predict.py --base     # same, with the base model for comparison
 
 ## 12. Repo layout
 
@@ -197,6 +217,7 @@ build_splits.py    family-disjoint train/test
 train.py           LoRA training
 infer.py           message -> JSON (base / few-shot / adapter)
 score.py           exact match, per field, per slice, Wilson CI
+predict.py         type your own message, get the JSON
 SCHEMA.md          labelling rules + my decisions
 data/              generated data, hand labels, train/test splits
 adapter/           trained LoRA adapter + train_config.json
